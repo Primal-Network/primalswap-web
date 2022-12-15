@@ -1,0 +1,70 @@
+{
+  "name": "PRX Default List",
+  "timestamp": "2022-01-26T11:45:09Z",
+  "version": {
+    "major": 4,
+    "minor": 0,
+    "patch": 0
+  },
+  "tags": {},
+  "logoURI": "https://primalswap.io/logo.png",
+  "keywords": ["prx", "default"],
+  "tokens": [
+    {
+      "name": "Wrapped-Primal",
+      "symbol": "WPRM",
+      "address": "0xB758EAC6F533e26974366b32c2FeB277E5e82daB",
+      "chainId": 39656,
+      "decimals": 18,
+      "logoURI": "https://primalswap.io/images/tokens/0xB758EAC6F533e26974366b32c2FeB277E5e82daB.png"
+    },
+    {
+      "name": "PUSD Token",
+      "symbol": "PUSD",
+      "address": "0xEC6D857B52E73d2751615aBF913Fef4757E1f677",
+      "chainId": 39656,
+      "decimals": 18,
+      "logoURI": "https://primalswap.io/images/tokens/0xEC6D857B52E73d2751615aBF913Fef4757E1f677.png"
+    },
+    {
+      "name": "Tether USD",
+      "symbol": "USDT",
+      "address": "0x368dc337E5F9D5B42Bf03d98fd2afcC3871dbeCD",
+      "chainId": 39656,
+      "decimals": 18,
+      "logoURI": "https://primalswap.io/images/tokens/0x368dc337E5F9D5B42Bf03d98fd2afcC3871dbeCD.png"
+    },
+    {
+      "name": "Primex",
+      "symbol": "PRX",
+      "address": "0xc11C087Ab5Da5C10cCb1ACcd48E5383174765bed",
+      "chainId": 39656,
+      "decimals": 18,
+      "logoURI": "https://primalswap.io/images/tokens/0xc11C087Ab5Da5C10cCb1ACcd48E5383174765bed.png"
+    },
+    {
+      "name": "Flix",
+      "symbol": "FLX",
+      "address": "0x855a71AF027a2e184581973F87C740d7ca83e720",
+      "chainId": 39656,
+      "decimals": 18,
+      "logoURI": "https://primalswap.io/images/tokens/0x855a71AF027a2e184581973F87C740d7ca83e720.png"
+    },
+    {
+      "name": "Uteg",
+      "symbol": "TEG",
+      "address": "0x3341F32cE6781578f6BF15099Ee336e59237B86e",
+      "chainId": 39656,
+      "decimals": 18,
+      "logoURI": "https://primalswap.io/images/tokens/0x3341F32cE6781578f6BF15099Ee336e59237B86e.png"
+    },
+    {
+      "name": "SmaRak",
+      "symbol": "SMR",
+      "address": "0xE5735b22FA522eefDf9614936140493a24aC0b26",
+      "chainId": 39656,
+      "decimals": 18,
+      "logoURI": "https://primalswap.io/images/tokens/0xE5735b22FA522eefDf9614936140493a24aC0b26.png"
+    }
+  ]
+}
