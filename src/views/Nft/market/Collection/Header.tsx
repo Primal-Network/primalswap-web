@@ -35,14 +35,17 @@ const Header: React.FC<HeaderProps> = ({ collection }) => {
     {
       label: t('Items'),
       href: `${nftsBaseUrl}/collections/${collectionAddress}`,
+      itemProps: { style: { color:'#000', background: '#fff' } },
     },
     {
       label: t('Traits'),
       href: `${nftsBaseUrl}/collections/${collectionAddress}#traits`,
+      itemProps: { style: { color:'#000', background: '#fff' } },
     },
     {
       label: t('Activity'),
       href: `${nftsBaseUrl}/collections/${collectionAddress}#activity`,
+      itemProps: { style: { color:'#000', background: '#fff' } },
     },
   ]
 
@@ -53,7 +56,7 @@ const Header: React.FC<HeaderProps> = ({ collection }) => {
         <BannerHeader bannerImage={banner.large} avatar={<AvatarImage src={avatar} />} />
         <MarketPageTitle
           title={collection.name}
-          description={collection.description ? <Text color="textSubtle">{t(collection.description)}</Text> : null}
+          description={collection.description ? <Text color="#fff">{t(collection.description)}</Text> : null}
         >
           <StatBox>
             <StatBoxItem title={t('Items')} stat={formatNumber(Number(totalSupply), 0, 0)} />

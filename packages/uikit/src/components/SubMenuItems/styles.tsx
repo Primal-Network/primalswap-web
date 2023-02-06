@@ -6,7 +6,7 @@ const StyledSubMenuItems = styled(Flex)<{ $isMobileOnly: boolean }>`
     ${({ $isMobileOnly }) => ($isMobileOnly ? "display:none" : "")};
   }
   flex-grow: 1;
-  background-color: #FFFFFF;
+  background-color: #1E1E1E;
   box-shadow: inset 0px -2px 0px -8px rgba(133, 133, 133, 0.1);
   overflow-x: scroll;
   scrollbar-width: none;

@@ -14,7 +14,7 @@ const BannerHeader: React.FC<BannerHeaderProps> = ({ bannerImage, bannerAlt, ava
     <Flex flexDirection="column" mb="24px" {...props}>
       <Box position="relative" pb="56px">
         <StyledBannerImageWrapper>
-          <Image src={bannerImage} alt={bannerAlt} layout="fill" objectFit="cover" priority />
+          <Image src={bannerImage} alt={bannerAlt} layout="fill" />
         </StyledBannerImageWrapper>
         <Box position="absolute" bottom={0} left={-4}>
           <Flex alignItems="flex-end">

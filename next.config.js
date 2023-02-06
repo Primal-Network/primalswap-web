@@ -38,7 +38,7 @@ const config = {
   },
   reactStrictMode: true,
   images: {
-    domains: ['static-nft.prmscan.org'],
+    domains: ['disetinnuo9ba.cloudfront.net'],
   },
   async rewrites() {
     return [

@@ -13,10 +13,12 @@ const SubMenuComponent: React.FC = () => {
     {
       label: t('Items'),
       href: `${nftsBaseUrl}/profile/${accountAddress}`,
+      itemProps: { style: { color:'#000', background: '#fff' } },
     },
     {
       label: t('Activity'),
       href: `${nftsBaseUrl}/profile/${accountAddress}/activity`,
+      itemProps: { style: { color:'#000', background: '#fff' } },
     },
   ]
 

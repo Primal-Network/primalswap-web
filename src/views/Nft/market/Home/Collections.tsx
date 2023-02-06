@@ -17,7 +17,7 @@ const Collections: React.FC<{ title: string; testId: string; collections: Collec
     <>
       <Flex alignItems="center" justifyContent="space-between" mb="32px">
         <Heading as="h3" scale="lg" data-test={testId}>
-          {title}
+          <Text color='#fff' fontSize={24}>{title}</Text>
         </Heading>
         <Button
           as={NextLinkFromReactRouter}

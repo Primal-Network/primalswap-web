@@ -95,8 +95,8 @@ const PancakeBunniesTraits: React.FC<PancakeBunniesTraitsProps> = ({ collectionA
                       <Td>
                         <NftName thumbnailSrc={token.image.thumbnail} name={token.name} />
                       </Td>
-                      <Td textAlign="center">{formatNumber(count, 0, 0)}</Td>
-                      <Td textAlign="center">{`${formatNumber(percentage, 0, 2)}%`}</Td>
+                      <Td textAlign="center">{formatNumber(count ? count: 0 , 0, 0)}</Td>
+                      <Td textAlign="center">{`${formatNumber(percentage ? percentage : 0 , 0, 2)}%`}</Td>
                       <Td textAlign="right" width="100px">
                         <LowestPriceCell bunnyId={token.tokenId} />
                       </Td>

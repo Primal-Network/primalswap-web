@@ -8,13 +8,13 @@ export interface StatBoxItemProps extends BoxProps {
 
 export const StatBoxItem: React.FC<StatBoxItemProps> = ({ title, stat, ...props }) => (
   <Box {...props}>
-    <Text fontSize="12px" color="textSubtle" textAlign="center">
+    <Text fontSize="12px" color="#fff" textAlign="center">
       {title}
     </Text>
     {stat === null ? (
       <Skeleton height="24px" width="50%" mx="auto" />
     ) : (
-      <Text fontWeight="600" textAlign="center">
+      <Text fontWeight="600" textAlign="center" color="#fff">
         {stat}
       </Text>
     )}

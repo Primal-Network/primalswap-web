@@ -82,7 +82,7 @@ export interface BlockResponse {
 const FixedSubgraphHealthIndicator = () => {
   const { pathname } = useRouter()
   const isOnNftPages = pathname.includes('nfts')
-  return isOnNftPages ? <SubgraphHealthIndicator subgraphName="prx/nft-market" /> : null
+  return isOnNftPages ? <SubgraphHealthIndicator subgraphName="primalSwap/nft-market" /> : null
 }
 
 export const SubgraphHealthIndicator: React.FC<{

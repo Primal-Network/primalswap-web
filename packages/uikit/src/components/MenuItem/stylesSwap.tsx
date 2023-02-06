@@ -25,7 +25,7 @@ const StyledMenuItemSwap = styled.a<StyledMenuItemProps>`
   display: flex;
   align-items: center;
 
-  color: ${({ theme, $isActive }) => ($isActive ? "#DDBC55" : "#000000")};
+  color: ${({ theme, $isActive }) => ($isActive ? "#DDBC55" : "#FFFFF")};
   font-size: 16px;
   font-weight: ${({ $isActive }) => ($isActive ? "600" : "500")};
 

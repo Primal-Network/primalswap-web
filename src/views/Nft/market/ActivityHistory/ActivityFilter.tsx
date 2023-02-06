@@ -20,12 +20,14 @@ const TriggerButton = styled(Button)<{ hasItem: boolean }>`
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
     padding-right: 8px;
+    color: #fff;
   `}
 `
 
 const CloseButton = styled(IconButton)`
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
+  color: #fff;
 `
 
 const eventName = (t: ContextApi['t'], eventType: string) => {
