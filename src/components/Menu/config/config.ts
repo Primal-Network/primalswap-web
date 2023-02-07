@@ -46,7 +46,7 @@ const config: (t: ContextApi['t'], languageCode?: string) => ConfigMenuItemsType
       {
         label: t('Bridge'),
         href: 'https://bridge.prmscan.org/bridge',
-        type: DropdownMenuItemType.EXTERNAL_LINK,
+        // type: DropdownMenuItemType.EXTERNAL_LINK,
       },
       // {
       //   label: t('Perpetual'),
