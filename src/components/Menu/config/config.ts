@@ -1,6 +1,6 @@
 import {
   MenuItemsType,
-  // DropdownMenuItemType,
+  DropdownMenuItemType,
   SwapIcon,
   SwapFillIcon,
   EarnFillIcon,
@@ -42,6 +42,11 @@ const config: (t: ContextApi['t'], languageCode?: string) => ConfigMenuItemsType
       {
         label: t('Liquidity'),
         href: '/liquidity',
+      },
+      {
+        label: t('Bridge'),
+        href: 'https://bridge.prmscan.org/bridge',
+        type: DropdownMenuItemType.EXTERNAL_LINK,
       },
       // {
       //   label: t('Perpetual'),
