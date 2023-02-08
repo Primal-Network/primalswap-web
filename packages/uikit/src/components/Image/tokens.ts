@@ -743,7 +743,7 @@ const tokens = {
   usdt: {
     symbol: "USDT",
     address: {
-      39656: "0x368dc337E5F9D5B42Bf03d98fd2afcC3871dbeCD",
+      39656: "0xc392E69d81E29Dc9AFD1D4e80Cb78c6003114956",
       839320: "0xE02dF9e3e622DeBdD69fb838bB799E3F168902c5",
     },
     decimals: 18,

@@ -68,7 +68,7 @@ export const mainnetTokens = defineTokens({
 
   usdt: new Token(
     MAINNET,
-    '0x368dc337E5F9D5B42Bf03d98fd2afcC3871dbeCD',
+    '0xc392E69d81E29Dc9AFD1D4e80Cb78c6003114956',
     18,
     'USDT',
     'USDT',

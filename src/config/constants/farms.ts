@@ -43,12 +43,12 @@ const farms: SerializedFarmConfig[] = [
   },
   //    * V3 by order of release (some may be out of PID order due to multiplier boost)
   {
-    pid: 4,
+    pid: 5,
     // v1pid: 3,
     lpSymbol: 'USDT-PRM LP',
     lpAddresses: {
       839320: '0x0DC8b02c393B3FD37dA5B3944Ad9d301377C5849',
-      39656: '0x910917972CfE86bD59be1696c2eFc5Ad86785910',
+      39656: '0xFe40b8e08978e53a4d51A25d9253A7dBEB702D34',
     },
     token: serializedTokens.usdt,
     quoteToken: serializedTokens.wprm,
