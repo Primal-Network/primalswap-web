@@ -2942,9 +2942,9 @@
   integrity sha512-Te/OBDXFSodPU6jlXYPAXpmZr/AkG6DCATAxttQxqOWaq6eDFX25Db3dK0120GZrSZmv4QCe9KsZmJKDbWs4OA==
 
 "@next/eslint-plugin-next@^12.22.0":
-  version "13.1.7-canary.7"
-  resolved "https://registry.yarnpkg.com/@next/eslint-plugin-next/-/eslint-plugin-next-13.1.7-canary.7.tgz#3c2366550199ac477f6ade12e1173147767bbcea"
-  integrity sha512-qpJ+Q4hkN72x+0/0wTbWnFJa1oDGGB1DOGJA2H6NxthjQXQtNtrl/BFmXl2F/WW+A7aIyg8RgQ6EuLMJv8UIGg==
+  version "13.1.7-canary.8"
+  resolved "https://registry.yarnpkg.com/@next/eslint-plugin-next/-/eslint-plugin-next-13.1.7-canary.8.tgz#e2c1ac41fe17142f03f180390e57d7e1ed37567e"
+  integrity sha512-6zmftWQbLr/+1e0yb0ck8mH1CL1XXLpM6rSkKbgUNDN6n6HM0m6sqzoQGjZ6rh0VNYBsHSN+CT8IuZvOA5QcPg==
   dependencies:
     glob "7.1.7"
 
