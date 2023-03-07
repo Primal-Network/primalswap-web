@@ -35,6 +35,14 @@ export const SoonTimer: React.FC<Props> = ({ publicIfoData }) => {
               {t('Start in')}
             </Heading>
             <FlexGap gap="4px" alignItems="baseline">
+              {timeUntil.months ? (
+                <>
+                  <Heading scale="lg" color="secondary">
+                    {timeUntil.months}
+                  </Heading>
+                  <Text color="secondary">{t('M')}</Text>
+                </>
+              ) : null}
               {timeUntil.days ? (
                 <>
                   <Heading scale="lg" color="secondary">

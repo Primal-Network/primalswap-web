@@ -76,7 +76,7 @@ export default function ComingSoonSection() {
             }
             action={null}
           />
-          <GenericIfoCard
+          {/* <GenericIfoCard
             title={basicConfig?.title}
             variant={basicConfig?.variant}
             tooltip={basicConfig?.tooltip}
@@ -89,7 +89,7 @@ export default function ComingSoonSection() {
               </>
             }
             action={null}
-          />
+          /> */}
         </CardsWrapper>
       </StyledCardBody>
     </Card>

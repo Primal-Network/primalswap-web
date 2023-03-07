@@ -16,8 +16,13 @@ import YieldBoostRow from './Common/YieldBoostRow'
 import LockDurationRow from './Common/LockDurationRow'
 import useUserDataInVaultPresenter from './hooks/useUserDataInVaultPresenter'
 import { LockedStakingApyPropsType } from './types'
+import IfoCakeRow from './Common/ICakeRow'
 
-const LockedStakingApy: React.FC<LockedStakingApyPropsType> = ({ stakingToken, stakingTokenBalance, userData }) => {
+interface LockedStakingApyProps extends LockedStakingApyPropsType {
+  showICake?: boolean
+}
+
+const LockedStakingApy: React.FC<LockedStakingApyProps> = ({ stakingToken, stakingTokenBalance, userData, showICake }) => {
   const { t } = useTranslation()
   const position = useMemo(
     () =>
@@ -137,6 +142,7 @@ const LockedStakingApy: React.FC<LockedStakingApyPropsType> = ({ stakingToken, s
           </Text>
         </Flex>
       )}
+      {showICake && <IfoCakeRow />}
     </LightGreyCard>
   )
 }

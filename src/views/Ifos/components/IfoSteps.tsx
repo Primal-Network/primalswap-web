@@ -24,6 +24,11 @@ import Container from 'components/Layout/Container'
 import { useProfile } from 'state/profile/hooks'
 import { nftsBaseUrl } from 'views/Nft/market/constants'
 import ConnectWalletButton from 'components/ConnectWalletButton'
+import { useIfoCeiling, useIfoCredit } from 'state/pools/hooks'
+import { useBUSDCakeAmount } from 'hooks/useBUSDPrice'
+import { getBalanceNumber } from 'utils/formatBalance'
+import { getICakeWeekDisplay } from 'views/Pools/helpers'
+import useTokenBalance from 'hooks/useTokenBalance'
 
 interface TypeProps {
   ifoCurrencyAddress: string
@@ -48,21 +53,28 @@ const InlineLink = styled(Link)`
   display: inline;
 `
 
-const Step1 = () => {
+const Step1 = ({ hasProfile }: { hasProfile: boolean }) => {
   const { t } = useTranslation()
+  const credit = useIfoCredit()
+  const ceiling = useIfoCeiling()
+  const creditDollarValue = useBUSDCakeAmount(getBalanceNumber(credit))
+  const weeksDisplay = getICakeWeekDisplay(ceiling)
 
   const { targetRef, tooltip, tooltipVisible } = useTooltip(
     <Box>
       <span>
         {t(
-          'IFO prm is calculated by average block balance in the IFO pool in over the staking period announced with each IFO proposal.',
+          'The number of iPRX equals the locked staking amount if the staking duration is longer than %weeks% weeks. If the staking duration is less than %weeks% weeks, it will linearly decrease based on the staking duration.',
+          {
+            weeks: weeksDisplay,
+          },
         )}
       </span>{' '}
       <InlineLink
         external
         href="https://medium.com/prx/initial-farm-offering-ifo-3-0-ifo-staking-pool-622d8bd356f1"
       >
-        {t('Please refer to our blog post for more details.')}
+        {t('Learn more about iPRX')}
       </InlineLink>
     </Box>,
     {},
@@ -72,23 +84,28 @@ const Step1 = () => {
     <CardBody>
       {tooltipVisible && tooltip}
       <Heading as="h4" color="secondary" mb="16px">
-        {t('Stake PRX in IFO pool')}
+        {t('Lock PRX in the PRX pool')}
       </Heading>
       <Box>
         <Text color="textSubtle" small>
           {t(
-            'The maximum amount of PRX user can commit to the Public Sale, is equal to the average PRX balance in the IFO PRX pool prior to the IFO. Stake more PRX to increase the maximum PRX you can commit to the sale. Missed this IFO? You can keep staking in the IFO PRX Pool to join the next IFO sale.',
+            'The maximum amount of PRX you can commit to the Public Sale equals the number of your iPRX. Lock more PRX for longer durations to increase the maximum PRX you can commit to the sale.',
           )}
         </Text>
         <TooltipText as="span" fontWeight={700} ref={targetRef} color="textSubtle" small>
-          {t('How does the IFO prm calculated?')}
+          {t('How does the number of iPRX calculated?')}
         </TooltipText>
+        <Text color="textSubtle" small>
+          {t(
+            'Missed this IFO? You will enjoy the same amount of iPRX for future IFOs if your locked-staking position is not unlocked.',
+          )}
+        </Text>
       </Box>
     </CardBody>
   )
 }
 
-const Step2 = () => {
+const Step2 = ({ hasProfile, isLive, isCommitted }: { hasProfile: boolean; isLive: boolean; isCommitted: boolean }) => {
   const { t } = useTranslation()
   return (
     <CardBody>
@@ -98,15 +115,26 @@ const Step2 = () => {
       <Text color="textSubtle" small>
         {t('When the IFO sales are live, you can “commit” your PRX to buy the tokens being sold.')} <br />
       </Text>
+      {hasProfile && isLive && !isCommitted && (
+        <Button as="a" href="#current-ifo" mt="16px">
+          {t('Commit PRX')}
+        </Button>
+      )}
     </CardBody>
   )
 }
 
-const IfoSteps: React.FC<TypeProps> = () => {
+const IfoSteps: React.FC<TypeProps> = ({
+  isCommitted,
+  hasClaimed,
+  isLive,
+  ifoCurrencyAddress,
+}) => {
   const { hasActiveProfile } = useProfile()
   const { account } = useWeb3React()
   const { t } = useTranslation()
-  const stepsValidationStatus = [hasActiveProfile, false, false, false]
+  const { balance } = useTokenBalance(ifoCurrencyAddress)
+  const stepsValidationStatus = [hasActiveProfile, balance.isGreaterThan(0), isCommitted, hasClaimed]
 
   const getStatusProp = (index: number): StepStatus => {
     const arePreviousValid = index === 0 ? true : every(stepsValidationStatus.slice(0, index), Boolean)
@@ -156,9 +184,9 @@ const IfoSteps: React.FC<TypeProps> = () => {
           </CardBody>
         )
       case 1:
-        return <Step1 />
+        return <Step1 hasProfile={hasActiveProfile} />
       case 2:
-        return <Step2 />
+        return <Step2 hasProfile={hasActiveProfile} isLive={isLive} isCommitted={isCommitted} />
       case 3:
         return (
           <CardBody>

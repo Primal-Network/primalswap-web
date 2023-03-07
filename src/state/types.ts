@@ -261,6 +261,11 @@ export interface DeserializedCakeVault {
   userData?: DeserializedLockedVaultUser
 }
 
+export interface DeserializedLockedCakeVault extends Omit<DeserializedCakeVault, 'userData'> {
+  totalLockedAmount?: BigNumber
+  userData?: DeserializedLockedVaultUser
+}
+
 export interface SerializedCakeVault {
   totalShares?: SerializedBigNumber
   totalLockedAmount?: SerializedBigNumber
@@ -270,8 +275,18 @@ export interface SerializedCakeVault {
   userData?: SerializedLockedVaultUser
 }
 
+// Ifo
+export interface IfoState extends PublicIfoData {
+  credit: string
+}
+
+export interface PublicIfoData {
+  ceiling: string
+}
+
 export interface PoolsState {
   data: SerializedPool[]
+  ifo: IfoState
   cakeVault: SerializedCakeVault
   userDataLoaded: boolean
 }

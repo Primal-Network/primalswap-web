@@ -325,7 +325,7 @@ export default function RemoveLiquidity() {
     const indexOfSuccessfulEstimation = safeGasEstimates.findIndex((safeGasEstimate) =>
       BigNumber.isBigNumber(safeGasEstimate),
     )
-    
+
     // all estimations failed...
     if (indexOfSuccessfulEstimation === -1) {
       toastError(t('Error'), t('This transaction would fail'))

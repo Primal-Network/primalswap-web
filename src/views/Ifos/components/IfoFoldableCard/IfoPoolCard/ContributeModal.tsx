@@ -31,6 +31,7 @@ import { DEFAULT_TOKEN_DECIMAL } from 'config'
 import { useERC20 } from 'hooks/useContract'
 import tokens from 'config/constants/tokens'
 import { requiresApproval } from 'utils/requiresApproval'
+import { MessageTextLink } from '../../IfoCardStyles'
 
 interface Props {
   poolId: PoolIds
@@ -48,15 +49,18 @@ const multiplierValues = [0.1, 0.25, 0.5, 0.75, 1]
 // Default value for transaction setting, tweak based on BSC network congestion.
 const gasPrice = parseUnits('10', 'gwei').toString()
 
-const SmallAmountNotice: React.FC = () => {
+const SmallAmountNotice: React.FC<React.PropsWithChildren<{ url: string }>> = ({url}) => {
   const { t } = useTranslation()
 
   return (
     <Box maxWidth="350px">
       <Message variant="warning" mb="16px">
         <MessageText>
-          {t('If the amount you commit is too small, you may not receive a meaningful amount of IFO tokens.')}
+          {t('This IFO has token vesting. Purchased tokens are released over a period of time.')}
         </MessageText>
+        <MessageTextLink external href={url} color="#D67E0A" display="inline">
+          {t('Learn more in the vote proposal')}
+        </MessageTextLink>
       </Message>
     </Box>
   )
@@ -75,9 +79,9 @@ const ContributeModal: React.FC<Props> = ({
   const publicPoolCharacteristics = publicIfoData[poolId]
   const userPoolCharacteristics = walletIfoData[poolId]
 
-  const { currency } = ifo
+  const { currency, articleUrl } = ifo
   const { toastSuccess } = useToast()
-  const { limitPerUserInLP } = publicPoolCharacteristics
+  const { limitPerUserInLP, vestingInformation } = publicPoolCharacteristics
   const { amountTokenCommittedInLP } = userPoolCharacteristics
   const { contract } = walletIfoData
   const [value, setValue] = useState('')
@@ -125,7 +129,7 @@ const ContributeModal: React.FC<Props> = ({
 
   // in v3 max token entry is based on ifo prm and hard cap limit per user minus amount already committed
   const maximumTokenEntry = useMemo(() => {
-    if (!creditLeft || (ifo.version === 3.1 && poolId === PoolIds.poolBasic)) {
+    if (!creditLeft || (ifo.version >= 3.1 && poolId === PoolIds.poolBasic)) {
       return limitPerUserInLP.minus(amountTokenCommittedInLP)
     }
     if (limitPerUserInLP.isGreaterThan(0)) {
@@ -162,7 +166,6 @@ const ContributeModal: React.FC<Props> = ({
   return (
     <Modal title={t('Contribute %symbol%', { symbol: currency.symbol })} onDismiss={onDismiss}>
       <ModalBody maxWidth="360px">
-        {poolId === PoolIds.poolUnlimited && <SmallAmountNotice />}
         <Box p="2px">
           <Flex justifyContent="space-between" mb="16px">
             {tooltipVisible && tooltip}
@@ -230,6 +233,7 @@ const ContributeModal: React.FC<Props> = ({
               </Button>
             ))}
           </Flex>
+          {vestingInformation.percentage > 0 && <SmallAmountNotice url={articleUrl} />}
           <Text color="textSubtle" fontSize="12px" mb="24px">
             {t(
               'If you don’t commit enough PRX, you may not receive any IFO tokens at all and will only receive a full refund of your PRX.',

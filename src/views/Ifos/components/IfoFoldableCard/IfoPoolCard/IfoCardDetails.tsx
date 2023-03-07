@@ -7,6 +7,7 @@ import { Ifo, PoolIds } from 'config/constants/types'
 import { getBalanceNumber, formatNumber } from 'utils/formatBalance'
 import useBUSDPrice from 'hooks/useBUSDPrice'
 import { multiplyPriceByAmount } from 'utils/prices'
+import BigNumber from 'bignumber.js'
 import { SkeletonCardDetails } from './Skeletons'
 
 export interface IfoCardDetailsProps {
@@ -20,6 +21,7 @@ export interface IfoCardDetailsProps {
 export interface FooterEntryProps {
   label: ReactNode
   value: ReactNode
+  tooltipContent?: string
 }
 
 const FooterEntry: React.FC<FooterEntryProps> = ({ label, value }) => {
@@ -41,11 +43,11 @@ const FooterEntry: React.FC<FooterEntryProps> = ({ label, value }) => {
 
 const MaxTokenEntry = ({ maxToken, ifo, poolId }: { maxToken: number; ifo: Ifo; poolId: PoolIds }) => {
   const isCurrencyCake = ifo.currency === tokens.prx
-  const isV3 = ifo.version === 3 || ifo.version === 3.1
+  const isV3 = ifo.version >= 3
   const { t } = useTranslation()
 
   const basicTooltipContent =
-    ifo.version === 3.1
+    ifo.version >= 3.1
       ? t(
           'For the private sale, each eligible participant will be able to commit any amount of PRX up to the maximum commit limit, which is published along with the IFO voting proposal.',
         )
@@ -54,7 +56,7 @@ const MaxTokenEntry = ({ maxToken, ifo, poolId }: { maxToken: number; ifo: Ifo; 
         )
 
   const unlimitedToolipContent =
-    ifo.version === 3.1
+    ifo.version >= 3.1
       ? t(
           'For the public sale, Max PRX entry is capped by your average PRX balance in the IFO PRX pool. To increase the max entry, Stake more PRX into the IFO PRX pool',
         )
@@ -115,7 +117,7 @@ const IfoCardDetails: React.FC<IfoCardDetailsProps> = ({ isEligible, poolId, ifo
 
   /* Format start */
   const maxLpTokens =
-    (ifo.version === 3 || (ifo.version === 3.1 && poolId === PoolIds.poolUnlimited)) && ifo.isActive
+    (ifo.version === 3 || (ifo.version >= 3.1 && poolId === PoolIds.poolUnlimited)) && ifo.isActive
       ? version3MaxTokens
         ? getBalanceNumber(version3MaxTokens, ifo.currency.decimals)
         : 0
@@ -141,9 +143,13 @@ const IfoCardDetails: React.FC<IfoCardDetailsProps> = ({ isEligible, poolId, ifo
     2,
   )}`
 
-  const maxToken = ifo.version === 3.1 && poolId === PoolIds.poolBasic && !isEligible ? 0 : maxLpTokens
+  const maxToken = ifo.version >= 3.1 && poolId === PoolIds.poolBasic && !isEligible ? 0 : maxLpTokens
 
   const tokenEntry = <MaxTokenEntry poolId={poolId} ifo={ifo} maxToken={maxToken} />
+
+  const oneWeek = 604800
+  const weeksInSeconds = ifo.version >= 3.2 ? poolCharacteristic.vestingInformation.duration : 0
+  const vestingWeeks = Math.ceil(weeksInSeconds / oneWeek)
 
   /* Format end */
   const renderBasedOnIfoStatus = () => {
@@ -178,6 +184,30 @@ const IfoCardDetails: React.FC<IfoCardDetailsProps> = ({ isEligible, poolId, ifo
             />
           )}
           <FooterEntry label={t('Total committed:')} value={currencyPriceInUSD.gt(0) ? totalCommitted : null} />
+          {ifo.version >= 3.2 && poolCharacteristic.vestingInformation.percentage > 0 && (
+            <>
+              <FooterEntry
+                label={t('Vested percentage:')}
+                value={`${poolCharacteristic.vestingInformation.percentage}%`}
+                tooltipContent={t(
+                  '%percentageVested%% of the purchased token will get vested and released linearly over a period of time. %percentageTgeRelease%% of the purchased token will be released immediately and available for claiming when IFO ends.',
+                  {
+                    percentageVested: poolCharacteristic.vestingInformation.percentage,
+                    percentageTgeRelease: new BigNumber(100)
+                      .minus(poolCharacteristic.vestingInformation.percentage)
+                      .toString(),
+                  },
+                )}
+              />
+              <FooterEntry
+                label={t('Vesting schedule:')}
+                value={`${vestingWeeks} weeks`}
+                tooltipContent={t('The vested tokens will be released linearly over a period of %weeks% weeks.', {
+                  weeks: vestingWeeks,
+                })}
+              />
+            </>
+          )}
         </>
       )
     }

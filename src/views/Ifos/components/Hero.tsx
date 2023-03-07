@@ -77,7 +77,7 @@ const Hero = () => {
               </StyledSubTitle>
             </Box>
             {!isMobile && (
-              <DesktopButton onClick={handleClick} variant="subtle">
+              <DesktopButton onClick={handleClick} variant="primary">
                 {t('How does it work?')}
               </DesktopButton>
             )}

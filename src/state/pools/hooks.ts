@@ -11,10 +11,13 @@ import {
   fetchCakeVaultUserData,
   fetchCakeVaultFees,
   fetchPoolsStakingLimitsAsync,
+  fetchIfoPublicDataAsync,
+  fetchUserIfoCreditDataAsync,
+  fetchCakePoolUserDataAsync,
 } from '.'
 import { DeserializedPool, VaultKey } from '../types'
 import { fetchFarmsPublicDataAsync } from '../farms'
-import { makePoolWithUserDataLoadingSelector, makeVaultPoolByKey, poolsWithVaultSelector } from './selectors'
+import { ifoCeilingSelector, ifoCreditSelector, makePoolWithUserDataLoadingSelector, makeVaultPoolByKey, poolsWithVaultSelector } from './selectors'
 
 export const useFetchPublicPoolsData = () => {
   const dispatch = useAppDispatch()
@@ -67,6 +70,27 @@ export const usePoolsPageFetch = () => {
   }, [dispatch])
 }
 
+export const useFetchIfo = () => {
+  const { account } = useWeb3React()
+  const dispatch = useAppDispatch()
+
+  useFastRefreshEffect(() => {
+    batch(() => {
+      dispatch(fetchCakeVaultPublicData())
+      dispatch(fetchIfoPublicDataAsync())
+      if (account) {
+        dispatch(fetchCakePoolUserDataAsync(account))
+        dispatch(fetchCakeVaultUserData({ account }))
+        dispatch(fetchUserIfoCreditDataAsync(account))
+      }
+    })
+  }, [dispatch, account])
+
+  useEffect(() => {
+    dispatch(fetchCakeVaultFees())
+  }, [dispatch])
+}
+
 export const useCakeVault = () => {
   return useVaultPoolByKey(VaultKey.CakeVault)
 }
@@ -85,4 +109,12 @@ export const useVaultPoolByKey = (key: VaultKey) => {
   const vaultPoolByKey = useMemo(() => makeVaultPoolByKey(key), [key])
 
   return useSelector(vaultPoolByKey)
+}
+
+export const useIfoCredit = () => {
+  return useSelector(ifoCreditSelector)
+}
+
+export const useIfoCeiling = () => {
+  return useSelector(ifoCeilingSelector)
 }

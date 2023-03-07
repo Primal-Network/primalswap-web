@@ -5,7 +5,7 @@ import { FlexGap } from 'components/Layout/Flex'
 import { vaultPoolConfig } from 'config/constants/pools'
 import { useTranslation } from 'contexts/Localization'
 import { useVaultPoolByKey } from 'state/pools/hooks'
-import { DeserializedPool } from 'state/types'
+import { DeserializedCakeVault, DeserializedLockedCakeVault, DeserializedPool, VaultKey } from 'state/types'
 import styled from 'styled-components'
 
 import CardFooter from '../PoolCard/CardFooter'
@@ -26,6 +26,82 @@ interface CakeVaultProps extends CardProps {
   pool: DeserializedPool
   showStakedOnly: boolean
   defaultFooterExpanded?: boolean
+}
+
+interface CakeVaultDetailProps {
+  isLoading?: boolean
+  account: string
+  pool: DeserializedPool
+  vaultPool: DeserializedCakeVault
+  accountHasSharesStaked: boolean
+  defaultFooterExpanded?: boolean
+  showICake?: boolean
+  performanceFeeAsDecimal: number
+}
+
+export const CakeVaultDetail: React.FC<React.PropsWithChildren<CakeVaultDetailProps>> = ({
+  isLoading = false,
+  account,
+  pool,
+  vaultPool,
+  accountHasSharesStaked,
+  showICake,
+  performanceFeeAsDecimal,
+  defaultFooterExpanded,
+}) => {
+  const { t } = useTranslation()
+
+  return (
+    <>
+      <StyledCardBody isLoading={isLoading}>
+        {account && pool.vaultKey === VaultKey.CakeVault && (
+          <VaultPositionTagWithLabel userData={(vaultPool as DeserializedLockedCakeVault).userData} />
+        )}
+        {account &&
+        pool.vaultKey === VaultKey.CakeVault &&
+        (vaultPool as DeserializedLockedCakeVault).userData.locked ? (
+          <LockedStakingApy
+            userData={(vaultPool as DeserializedLockedCakeVault).userData}
+            stakingToken={pool?.stakingToken}
+            stakingTokenBalance={pool?.userData?.stakingTokenBalance}
+            showICake={showICake}
+          />
+        ) : (
+          <>
+            <StakingApy pool={pool} />
+            <FlexGap mt="16px" gap="24px" flexDirection={accountHasSharesStaked ? 'column-reverse' : 'column'}>
+              <Box>
+                {account && (
+                  <Box mb="8px">
+                    <UnstakingFeeCountdownRow vaultKey={pool.vaultKey} />
+                  </Box>
+                )}
+                <RecentCakeProfitRow pool={pool} />
+              </Box>
+              <Flex flexDirection="column">
+                {account ? (
+                  <VaultCardActions
+                    pool={pool}
+                    accountHasSharesStaked={accountHasSharesStaked}
+                    isLoading={isLoading}
+                    performanceFee={performanceFeeAsDecimal}
+                  />
+                ) : (
+                  <>
+                    <Text mb="10px" textTransform="uppercase" fontSize="12px" color="textSubtle" bold>
+                      {t('Start earning')}
+                    </Text>
+                    <ConnectWalletButton />
+                  </>
+                )}
+              </Flex>
+            </FlexGap>
+          </>
+        )}
+      </StyledCardBody>
+      <CardFooter defaultExpanded={defaultFooterExpanded} pool={pool} account={account} />
+    </>
+  )
 }
 
 const CakeVaultCard: React.FC<CakeVaultProps> = ({ pool, showStakedOnly, defaultFooterExpanded, ...props }) => {

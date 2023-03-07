@@ -3,38 +3,45 @@ import tokens from './tokens'
 import farms from './farms'
 import { Ifo } from './types'
 
-//export const cakeBnbLpToken = new Token(ChainId.MAINNET, farms[0].lpAddresses[ChainId.MAINNET], 18, farms[0].lpSymbol)
+export const cakeBnbLpToken = new Token(ChainId.MAINNET, farms[0].lpAddresses[ChainId.MAINNET], 18, farms[0].lpSymbol)
 
 const ifos: Ifo[] = [
-  // {
-  //   id: 'duet',
-  //   address: '0xDF24BE326af4c1fb888f567f41D9a981A4752cf1',
-  //   isActive: false,
-  //   name: 'DUET',
-  //   poolBasic: {
-  //     saleAmount: '1,200,000 DUET',
-  //     raiseAmount: '$360,000',
-  //     cakeToBurn: '$0',
-  //     distributionRatio: 0.2,
-  //   },
-  //   poolUnlimited: {
-  //     saleAmount: '4,800,000 DUET',
-  //     raiseAmount: '$1,440,000',
-  //     cakeToBurn: '$0',
-  //     distributionRatio: 0.8,
-  //   },
-  //   currency: tokens.prx,
-  //   token: tokens.xrp,
-  //   releaseBlockNumber: null,
-  //   campaignId: '511190000',
-  //   articleUrl: 'https://primalswap.io/voting/proposal/QmXwoYYd8rkahVbxiGKsTa4rYRRFWPxhRGAHy3hVwK3Q2z',
-  //   tokenOfferingPrice: 0.3,
-  //   version: 3.1,
-  //   telegramUrl: 'https://t.me/duetprotocol',
-  //   twitterUrl: 'https://twitter.com/duetprotocol',
-  //   description:
-  //     'DUET Protocol is a multi-chain synthetic assets ecosystem, enabling pegged assets from various markets – from individual stocks, to indexes, ETFs, and commodities.',
-  // }
+  {
+    id: 'prs',
+    address: '0xEde9aA14f65a49a05310c6C6513F529CFE30E841',
+    isActive: true,
+    name: 'PRS',
+    poolBasic: {
+      saleAmount: '0 PRS',
+      raiseAmount: '$0',
+      cakeToBurn: '$0',
+      distributionRatio: 0,
+    },
+    poolUnlimited: {
+      saleAmount: '250,000,000 PRS',
+      raiseAmount: '$1,250,000',
+      cakeToBurn: '$0',
+      distributionRatio: 1,
+    },
+    currency: tokens.prx,
+    token: new Token(
+      39656,'0xa43465ef55143E27270f65D3010A93F350CB7796',
+      18,
+      'PRS',
+      'Primal Safe',
+      '',
+    ),
+    releaseBlockNumber: null,
+    campaignId: '511010000',
+    articleUrl: '',
+    tokenOfferingPrice: 0.005,
+    version: 3.2,
+    telegramUrl: '',
+    twitterUrl: '',
+    description:
+      '',
+    vestingTitle: '',
+  }
 ]
 
 export default ifos

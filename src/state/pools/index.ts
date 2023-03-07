@@ -7,6 +7,7 @@ import {
   SerializedVaultFees,
   SerializedCakeVault,
   SerializedLockedVaultUser,
+  PublicIfoData,
 } from 'state/types'
 import { getPoolApr } from 'utils/apr'
 import { BIG_ZERO } from 'utils/bigNumber'
@@ -35,6 +36,7 @@ import { fetchPublicVaultData, fetchVaultFees } from './fetchVaultPublic'
 import fetchVaultUser from './fetchVaultUser'
 import { getTokenPricesFromFarm } from './helpers'
 import { resetUserState } from '../global/actions'
+import { fetchPublicIfoData, fetchUserIfoCredit } from './fetchUserInfo'
 
 export const initialPoolVaultState = Object.freeze({
   totalShares: null,
@@ -52,7 +54,7 @@ export const initialPoolVaultState = Object.freeze({
     cakeAtLastUserAction: null,
     lastDepositedTime: null,
     lastUserActionTime: null,
-    prm: null,
+    credit: null,
     locked: null,
     lockStartTime: null,
     lockEndTime: null,
@@ -64,10 +66,16 @@ export const initialPoolVaultState = Object.freeze({
   creditStartBlock: null,
 })
 
+export const initialIfoState = Object.freeze({
+  credit: null,
+  ceiling: null,
+})
+
 const initialState: PoolsState = {
   data: [...poolsConfig],
   userDataLoaded: false,
   cakeVault: initialPoolVaultState,
+  ifo: initialIfoState,
 }
 
 const cakeVaultAddress = getCakeVaultAddress()
@@ -297,6 +305,20 @@ export const fetchCakeVaultUserData = createAsyncThunk<SerializedLockedVaultUser
   },
 )
 
+export const fetchIfoPublicDataAsync = createAsyncThunk<PublicIfoData>('ifoVault/fetchIfoPublicDataAsync', async () => {
+  const publicIfoData = await fetchPublicIfoData()
+  return publicIfoData
+})
+
+export const fetchUserIfoCreditDataAsync = (account: string) => async (dispatch) => {
+  try {
+    const credit = await fetchUserIfoCredit(account)
+    dispatch(setIfoUserCreditData(credit))
+  } catch (error) {
+    console.error('[Ifo Credit Action] Error fetching user Ifo credit data', error)
+  }
+}
+
 export const PoolsSlice = createSlice({
   name: 'Pools',
   initialState,
@@ -324,6 +346,11 @@ export const PoolsSlice = createSlice({
         const livePoolData = livePoolsData.find((entry) => entry.sousId === pool.sousId)
         return { ...pool, ...livePoolData }
       })
+    },
+    // IFO
+    setIfoUserCreditData: (state, action) => {
+      const credit = action.payload
+      state.ifo = { ...state.ifo, credit }
     },
   },
   extraReducers: (builder) => {
@@ -369,6 +396,11 @@ export const PoolsSlice = createSlice({
       userData.isLoading = false
       state.cakeVault = { ...state.cakeVault, userData }
     })
+    // IFO
+    builder.addCase(fetchIfoPublicDataAsync.fulfilled, (state, action: PayloadAction<PublicIfoData>) => {
+      const { ceiling } = action.payload
+      state.ifo = { ...state.ifo, ceiling }
+    })
     builder.addMatcher(
       isAnyOf(
         updateUserAllowance.fulfilled,
@@ -389,6 +421,6 @@ export const PoolsSlice = createSlice({
 })
 
 // Actions
-export const { setPoolsPublicData, setPoolPublicData, setPoolUserData } = PoolsSlice.actions
+export const { setPoolsPublicData, setPoolPublicData, setPoolUserData, setIfoUserCreditData } = PoolsSlice.actions
 
 export default PoolsSlice.reducer

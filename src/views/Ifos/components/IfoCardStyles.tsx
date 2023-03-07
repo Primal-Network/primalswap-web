@@ -10,7 +10,7 @@ export const StyledCard = styled(Card)`
 `
 
 export const CardsWrapper = styled.div<{ singleCard?: boolean; shouldReverse?: boolean }>`
-  display: grid;
+  // display: grid;
   grid-gap: 32px;
   grid-template-columns: 1fr;
   ${({ theme }) => theme.mediaQueries.xxl} {

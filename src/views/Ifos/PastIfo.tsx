@@ -6,6 +6,8 @@ import IfoCardV2Data from './components/IfoCardV2Data'
 import IfoCardV3Data from './components/IfoCardV3Data'
 import IfoLayout from './components/IfoLayout'
 
+console.log(ifosConfig);
+
 const inactiveIfo: Ifo[] = ifosConfig.filter((ifo) => !ifo.isActive)
 
 const PastIfo = () => {
@@ -20,6 +22,7 @@ const PastIfo = () => {
               return <IfoCardV2Data key={ifo.id} ifo={ifo} />
             case 3:
             case 3.1:
+            case 3.2:
               return <IfoCardV3Data key={ifo.id} ifo={ifo} />
             default:
               return null

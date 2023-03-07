@@ -9,7 +9,7 @@ import {
   // TrophyFillIcon,
   NftIcon,
   NftFillIcon,
-  // MoreIcon,
+  MoreIcon,
 } from '@prx/uikit'
 import { ContextApi } from 'contexts/Localization/types'
 import { nftsBaseUrl } from 'views/Nft/market/constants'
@@ -112,20 +112,20 @@ const config: (t: ContextApi['t'], languageCode?: string) => ConfigMenuItemsType
       },
     ],
   },
-  // {
-  //   label: '',
-  //   href: '/info',
-  //   icon: MoreIcon,
-  //   hideSubNav: true,
-  //   items: [
-  //     {
-  //       label: t('Info'),
-  //       href: '/info',
-  //     },
-  //     {
-  //       label: t('IFO'),
-  //       href: '/ifo',
-  //     },
+  {
+    label: '',
+    href: '/info',
+    icon: MoreIcon,
+    hideSubNav: true,
+    items: [
+      {
+        label: t('Info'),
+        href: '/info',
+      },
+      {
+        label: t('IFO'),
+        href: '/ifo',
+      },
   //     {
   //       label: t('Voting'),
   //       href: '/voting',
@@ -150,8 +150,8 @@ const config: (t: ContextApi['t'], languageCode?: string) => ConfigMenuItemsType
   //       href: 'https://docs.prmscan.org',
   //       type: DropdownMenuItemType.EXTERNAL_LINK,
   //     },
-  //   ],
-  // },
+    ],
+  },
 ]
 
 export default config
