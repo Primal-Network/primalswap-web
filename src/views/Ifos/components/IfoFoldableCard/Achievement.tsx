@@ -102,18 +102,18 @@ const IfoAchievement: React.FC<Props> = ({ ifo, publicIfoData }) => {
             {`${t('Achievement')}:`}
           </Text>
           <Flex>
-            <Text bold mr="8px" lineHeight={1.2}>
+            <Text bold mr="8px" lineHeight={1.2} color="#ffffff">
               {t('IFO Shopper: %title%', { title: campaignTitle })}
               <InlinePrize alignItems="center" ml="8px">
-                <PrizeIcon color="textSubtle" width="16px" mr="4px" />
-                <Text lineHeight={1.2} color="textSubtle">
+                <PrizeIcon color="#ffffff" width="16px" mr="4px" />
+                <Text lineHeight={1.2} color="#ffffff">
                   {publicIfoData.numberPoints}
                 </Text>
               </InlinePrize>
             </Text>
           </Flex>
           {publicIfoData.currencyPriceInUSD.gt(0) ? (
-            <Text color="textSubtle" fontSize="12px">
+            <Text color="#ffffff" fontSize="12px">
               {t('Commit ~%amount% %symbol% in total to earn!', {
                 amount: minLpForAchievement,
                 symbol: ifo.currency === tokens.prx ? 'PRX' : 'LP',
@@ -122,24 +122,24 @@ const IfoAchievement: React.FC<Props> = ({ ifo, publicIfoData }) => {
           ) : (
             <Skeleton minHeight={18} width={80} />
           )}
-          <FlexGap gap="16px" pt="24px" pl="4px">
+          <FlexGap gap="16px" pt="15px" pl="4px">
             <Link external href={projectUrl}>
-              <LanguageIcon color="textSubtle" />
+              <LanguageIcon color="#ffffff" />
             </Link>
             <Link external href={ifo.articleUrl}>
-              <ProposalIcon color="textSubtle" />
+              <ProposalIcon color="#ffffff" />
             </Link>
             <Link external href={getBscScanLink(ifo.address, 'address')}>
-              <SmartContractIcon color="textSubtle" />
+              <SmartContractIcon color="#ffffff" />
             </Link>
             {ifo.twitterUrl && (
               <Link external href={ifo.twitterUrl}>
-                <TwitterIcon color="textSubtle" />
+                <TwitterIcon color="#ffffff" />
               </Link>
             )}
             {ifo.telegramUrl && (
               <Link external href={ifo.telegramUrl}>
-                <TelegramIcon color="textSubtle" />
+                <TelegramIcon color="#ffffff" />
               </Link>
             )}
           </FlexGap>
